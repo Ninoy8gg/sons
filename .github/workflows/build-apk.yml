@@ -25,11 +25,10 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      - name: Install Gradle
-        run: |
-          curl -L https://gradle.org -o gradle.zip
-          unzip -q gradle.zip
-          echo "$PWD/gradle-8.13/bin" >> "$GITHUB_PATH"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug

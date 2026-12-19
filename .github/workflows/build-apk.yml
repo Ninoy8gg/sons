@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -20,14 +19,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          
 
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Install Gradle
         run: |
-          curl -L https://services.gradle.org/distributions/gradle-8.13-bin.zip -o gradle.zip
+          curl -L https://gradle.org -o gradle.zip
           unzip -q gradle.zip
           echo "$PWD/gradle-8.13/bin" >> "$GITHUB_PATH"
 
@@ -40,4 +38,3 @@ jobs:
         with:
           name: Gatilhos-Sonoros-APK
           path: gatilhos-sonoros/app/build/outputs/apk/debug/*.apk
-          
